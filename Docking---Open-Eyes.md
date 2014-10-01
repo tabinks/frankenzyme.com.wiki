@@ -28,6 +28,10 @@ All PDB entries should be in "/Volumes/Alpha/BackpocketLint/Pdb/".  If not you c
 python create_pockets.py
 ```
 
+Create the Receptor
+-------------------
+ echo "4kwu" | awk '{print "/Applications/OpenEye/arch/osx-10.7-x64/oedocking/3.0.1/receptor_setup -protein "$1"_out.pdb -box pockets/pocket0_atm.pdb -receptor "$1"_receptor.oeb.gz"}' | sh
+
 Dock
 ----
 /Applications/OpenEye/arch/osx-10.7-x64/oedocking/3.0.1/mpi/bin/mpirun -np 16 /Applications/OpenEye/arch/osx-10.7-x64/oedocking/3.0.1/fred -receptor receptor.oeb -dbase zinc97_metabolites.oeb.gz -docked_molecule_file outputfil_mpi.sdf -hitlist_size 1000
