@@ -40,3 +40,11 @@ https://www.youtube.com/watch?v=H8IFC8GQvNE
 
 
 Since viruses only have room in their small genomes to encode a few proteins, these viral proteins often moonlight in several jobs apart from their main task. The matrix protein of ebola is particularly unusual because it adopts entirely different structures for its different jobs: as a hexamer in the virion structure (PDB entry 4ldd), as an octamer that binds to RNA and regulates viral transcription (PDB entry 1h2c), and as a dimer involved in transport of the protein (4ldb).
+
+
+Modeling
+=============
+* Modbase
+ - Existing: http://modbase.compbio.ucsf.edu/modbase-cgi/model_details.cgi?queryfile=1414015907_7727&searchmode=default&displaymode=moddetail&referer=yes&snpflag=&
+ - Coverage: 1226-2109
+ - New submission: Your job has been submitted to the queue. Your job ID is update_740760
