@@ -44,6 +44,7 @@ Since viruses only have room in their small genomes to encode a few proteins, th
 
 Modeling
 =============
+* RNA-directed RNA polymerase L http://www.uniprot.org/uniprot/Q05318
 * Modbase
  - Existing: http://modbase.compbio.ucsf.edu/modbase-cgi/model_details.cgi?queryfile=1414015907_7727&searchmode=default&displaymode=moddetail&referer=yes&snpflag=&
  - Coverage: 1226-2109
