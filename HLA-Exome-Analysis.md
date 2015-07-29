@@ -26,15 +26,26 @@ python createProteinLookup.py >| snpAnnotation.txt
 
 
 
-Analysis
-========
-* Get the distribution of AA across all substitutions
-```
-grep Missense unique.txt | awk '{print $8}' | awk -F"_" '{print $2}' | awk '{print substr($1,0,1),substr($1,length,1)}' |sort | uniq -c | sort -n
-```
-
-
+Analysis of Delta Peptides
+=============================
 * Find delta SNP and create peptides.  Will output peptide-#.txt and deltaSNPs-#.txt files.
 ```bash
 python find diff [1-11]
+for i in {1..11}; do echo "python findDiff.py $i & ";done | sh
+```
+
+* Concatenate all the delta SNPs for the entire 11 PD cohort.
+```bash 
+cat deltaSNPs-*.txt | sort | uniq -c > deltaSNPs-allUnique.txt
+```
+
+* Concatenate all the delta SNPs for GvHD positive.  Which ones are in all?
+```bash
+cat deltaSNPs-5.txt deltaSNPs-8.txt deltaSNPs-9.txt deltaSNPs-10.txt deltaSNPs-11.txt | sort | uniq -c | sort -n
+awk '{if ($1=="5") {print $0}}' deltaSNPs-gvhd.txt  > deltaSNPs-presentInAllGVHD.txt
+```
+
+* Get the distribution of AA substitutions across all delta SNPs
+```
+grep Missense unique.txt | awk '{print $8}' | awk -F"_" '{print $2}' | awk '{print substr($1,0,1),substr($1,length,1)}' |sort | uniq -c | sort -n
 ```
