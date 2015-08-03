@@ -30,8 +30,8 @@ Analysis of Delta Peptides
 =============================
 * Find delta SNP and create peptides.  Will output peptide-#.txt and deltaSNPs-#.txt files.
 ```bash
-python find diff [1-11]
-for i in {1..11}; do echo "python findDiff.py $i & ";done | sh
+python find diff [1-12]
+for i in {1..12}; do echo "python findDiff.py $i & ";done | sh
 ```
 
 * Concatenate all the delta SNPs for the entire 11 PD cohort.
@@ -48,4 +48,12 @@ awk '{if ($1=="5") {print $0}}' deltaSNPs-gvhd.txt  > deltaSNPs-presentInAllGVHD
 * Get the distribution of AA substitutions across all delta SNPs
 ```
 grep Missense unique.txt | awk '{print $8}' | awk -F"_" '{print $2}' | awk '{print substr($1,0,1),substr($1,length,1)}' |sort | uniq -c | sort -n
+```
+
+
+
+Scripts and Commands
+=====================
+```
+grep Missense deltaSNPs-presentInAllGVHD.txt | awk '{print $10}' | sort -u | python quickAnnotate.py
 ```
